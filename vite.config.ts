@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { executeGeminiRequest, type GeminiPayload } from './netlify/functions/gemini';
+import { executeGeminiRequest, type GeminiPayload } from './netlify/functions/gemini.ts';
 
 function geminiLocalApiPlugin(envApiKey: string): Plugin {
   const attachMiddleware = (middlewares: {
@@ -66,5 +66,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss(), geminiLocalApiPlugin(geminiKey)],
+    build: {
+      chunkSizeWarningLimit: 1000,
+    },
   };
 });

@@ -10,7 +10,8 @@
     "typecheck": "tsc -b --noEmit",
     "preview": "vite preview",
     "verify:photos": "node scripts/verify-unique-photos.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "deploy:netlify": "npx netlify-cli deploy --build --prod"
   },
   "dependencies": {
     "framer-motion": "^12.6.0",
