@@ -3,6 +3,7 @@ import { GastroProvider } from './context/GastroContext';
 import { Header } from './components/layout/Header';
 import { HomePage } from './pages/HomePage';
 import { FavoritesPage } from './pages/FavoritesPage';
+import { PlaceDetailPage } from './pages/PlaceDetailPage';
 
 export default function App() {
   return (
@@ -12,7 +13,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
-          <Route path="/place/:slug" element={<HomePage />} />
+          <Route path="/place/:slug" element={<PlaceDetailPage />} />
         </Routes>
       </div>
     </GastroProvider>
